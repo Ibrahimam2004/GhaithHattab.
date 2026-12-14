@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engineering portfolio of Ghaith Hattab — Industrial Engineer specializing in FRP/GRP manufacturing and GRC projects." />
+  <title>Ghaith Hattab | Engineering Portfolio</title>
+  <style>
+    :root {
+      --navy: #12324a;
+      --blue: #176b96;
+      --sky: #e8f3f8;
+      --ink: #1d2b36;
+      --muted: #647583;
+      --line: #dce6ec;
+      --white: #fff;
+      --surface: #f6f9fb;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(18, 50, 74, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--surface); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(220,230,236,.85); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 850; letter-spacing: .04em; font-size: 1.05rem; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #405563; font-size: .93rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; color: var(--navy); cursor: pointer; }
+    .hero { color: white; overflow: hidden; position: relative; background: radial-gradient(circle at 85% 15%, rgba(77,166,205,.35), transparent 30%), linear-gradient(125deg, #102f46 0%, #155d83 65%, #1b789e 100%); padding: 94px 0 88px; }
+    .hero::after { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; right: -130px; bottom: -260px; box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 90px rgba(255,255,255,.025); }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; color: #b9e5f6; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.05; margin: 15px 0 16px; letter-spacing: -.045em; }
+    .hero h2 { color: #d6edf7; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 600; margin: 0 0 20px; }
+    .hero p { max-width: 690px; color: #e1eef4; font-size: 1.04rem; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 21px; font-weight: 750; border: 1px solid transparent; transition: .2s ease; cursor: pointer; }
+    .btn-primary { background: white; color: var(--navy); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .btn-outline { border-color: rgba(255,255,255,.55); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-card { justify-self: end; width: min(100%, 300px); aspect-ratio: 1 / 1.08; border-radius: 28px; border: 1px solid rgba(255,255,255,.25); background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.04)); display: grid; place-items: center; text-align: center; padding: 25px; box-shadow: 0 25px 70px rgba(0,0,0,.16); }
+    .profile-photo { width: 160px; height: 160px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; object-fit: cover; object-position: center top; display: block; margin: 0 auto 16px; box-shadow: 0 10px 25px rgba(0,0,0,.22); background: #155d83; }
+    .monogram { width: 136px; height: 136px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; display: none; place-items: center; font-size: 2.6rem; font-weight: 850; margin: 0 auto 16px; background: rgba(255,255,255,.12); }
+    .hero-card strong { display: block; font-size: 1.1rem; }
+    .hero-card small { color: #d7edf6; }
+    section { padding: 78px 0; }
+    .section-heading { margin-bottom: 32px; max-width: 720px; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 850; }
+    h2.section-title { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.03em; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: stretch; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .panel p { margin-top: 0; color: #526471; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fact { background: var(--sky); border-radius: 14px; padding: 17px; }
+    .fact strong { display: block; color: var(--navy); font-size: .95rem; }
+    .fact span { color: var(--muted); font-size: .82rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--sky); color: var(--blue); font-size: 1.25rem; margin-bottom: 14px; }
+    .skill-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.02rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .products-section { background: #edf4f7; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 24px; }
+    .filter-btn { border: 1px solid #ccdae2; background: white; color: #50616e; border-radius: 999px; padding: 8px 15px; cursor: pointer; font-size: .87rem; font-weight: 700; }
+    .filter-btn.active, .filter-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .product-card { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,50,74,.055); transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+    .product-card[hidden] { display: none; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    
+    .product-visual { height: 190px; display: flex; align-items: end; padding: 16px 18px; color: white; position: relative; overflow: hidden; background: linear-gradient(135deg, #123750, #1f6e96); }
+    .product-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 35, 52, 0.85) 0%, rgba(11, 35, 52, 0.12) 55%, transparent 100%); z-index: 1; }
+    .product-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .product-card:hover .product-visual img { transform: scale(1.05); }
+    .product-visual span { position: relative; z-index: 2; font-size: .73rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: #e2f5fd; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+
+    .product-content { padding: 21px; display: flex; flex-direction: column; flex: 1; }
+    .product-content h3 { color: var(--navy); margin: 0 0 14px; font-size: 1.08rem; }
+    .product-footer { margin-top: auto; }
+    .spec { font-size: .78rem; font-weight: 800; color: var(--blue); background: #edf7fb; border-radius: 8px; padding: 7px 9px; display: inline-block; margin-bottom: 12px; }
+    .details-btn { border: 0; padding: 0; color: var(--blue); font-weight: 800; background: transparent; cursor: pointer; display: block; }
+    .details-btn:hover { text-decoration: underline; }
+    .timeline { border-left: 2px solid #c8dce7; margin-left: 8px; padding-left: 25px; }
+    .timeline-item { position: relative; padding: 0 0 26px; }
+    .timeline-item::before { content:""; position:absolute; width:12px;height:12px;border-radius:50%;background:var(--blue);left:-32px;top:5px;box-shadow:0 0 0 5px var(--sky); }
+    .timeline-item h3 { margin:0; color:var(--navy); font-size:1.05rem; }
+    .timeline-item .date { color:var(--blue); font-size:.85rem; font-weight:750; }
+    .timeline-item p { margin:7px 0 0; color:var(--muted); font-size:.92rem; }
+    .tool-tags { display:flex; flex-wrap:wrap; gap:10px; }
+    .tool-tags span { background:white; border:1px solid var(--line); padding:9px 14px; border-radius:999px; color:#425867; font-weight:700; font-size:.88rem; }
+    .contact-section { background: var(--navy); color: white; }
+    .contact-section .section-kicker { color:#a9dcef; }
+    .contact-section h2.section-title { color:white; }
+    .contact-section .section-heading p { color:#d0e0e9; }
+    .contact-box { display:flex; justify-content:space-between; align-items:center; gap:24px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:25px; }
+    .contact-box p { margin:0; color:#dceaf0; }
+    .contact-links { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .contact-links a, .contact-links button { background:white; color:var(--navy); border:1px solid white; border-radius:999px; padding:10px 15px; font-weight:800; font-size:.87rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .contact-links a:hover, .contact-links button:hover { background:#e8f3f8; }
+    .contact-links .copy-email-btn { background:#b9e5f6; border-color:#b9e5f6; }
+    .copy-feedback { min-width:65px; color:#b9e5f6; font-size:.82rem; font-weight:800; }
+    footer { background:#0c2639; color:#b9cbd5; text-align:center; padding:20px; font-size:.82rem; }
+    .modal { display:none; position:fixed; inset:0; z-index:50; background:rgba(6,22,33,.68); padding:20px; align-items:center; justify-content:center; }
+    .modal.open { display:flex; }
+    .modal-content { background:white; border-radius:18px; width:min(620px,100%); max-height:85vh; overflow:auto; padding:28px; position:relative; box-shadow:0 25px 80px rgba(0,0,0,.25); }
+    .modal-content h3 { color:var(--navy); margin:0 35px 10px 0; font-size:1.4rem; }
+    .modal-content p, .modal-content li { color:#566875; }
+    .modal-close { position:absolute; right:17px; top:13px; border:0; background:var(--sky); color:var(--navy); border-radius:50%; width:35px;height:35px;cursor:pointer;font-size:1.2rem; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid { grid-template-columns:1fr; }
+      .hero-card { justify-self:start; width:240px; }
+      .product-grid { grid-template-columns:repeat(2,1fr); }
+      .skill-grid { grid-template-columns:repeat(2,1fr); }
+      .contact-box { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width: 620px) {
+      .container { width:min(100% - 28px,1120px); }
+      .nav { min-height:64px; }
+      .menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:white; border-bottom:1px solid var(--line); padding:18px 22px; flex-direction:column; align-items:flex-start; gap:15px; }
+      .nav-links.open { display:flex; }
+      .hero { padding:70px 0 65px; }
+      section { padding:60px 0; }
+      .product-grid, .skill-grid, .facts { grid-template-columns:1fr; }
+      .panel { padding:22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">Ghaith Hattab<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#products">Products</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Engineering Portfolio · Amman, Jordan</div>
+          <h1>Ghaith Hattab</h1>
+          <h2>Industrial Engineer | Manufacturing Engineer</h2>
+          <p>Focused on manufacturing, composite materials, production engineering, and technical project coordination. Turning engineering requirements into practical manufacturing solutions.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#products">Explore Products</a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div>
+            <img 
+              src="ghaith.jpeg"
+              alt="Ghaith Hattab"
+              class="profile-photo"
+              onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='ghaith.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='grid';}"
+            />
+            <div class="monogram" aria-hidden="true">GH</div>
+            <strong>Engineering & Manufacturing</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Profile</div>
+          <h2 class="section-title">About Me</h2>
+          <p>Industrial engineering experience with a practical focus on composite product manufacturing and project delivery.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Industrial Engineer with experience in production engineering, manufacturing operations, and industrial project coordination, specializing in Fiber Reinforced Polymer (FRP/GRP) and Glass Fiber Reinforced Concrete (GRC) products.</p>
+            <p>Experienced in supervising manufacturing activities, evaluating composite materials, troubleshooting production issues, preparing technical documentation and cost estimates, and coordinating with customers and suppliers.</p>
+            <p>Interested in Industrial Engineer and Manufacturing Engineer opportunities in Jordan and the GCC.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>Education</strong><span>Bachelor's in Industrial Engineering</span></div>
+            <div class="fact"><strong>University</strong><span>University of Jordan · 2023</span></div>
+            <div class="fact"><strong>Languages</strong><span>Arabic (Native), English (Fluent)</span></div>
+            <div class="fact"><strong>Location</strong><span>Amman, Jordan</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Capabilities</div>
+          <h2 class="section-title">Technical Expertise</h2>
+          <p>Core areas of manufacturing and engineering work.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><div class="skill-icon">⚙</div><h3>Production Engineering</h3><p>Production planning, manufacturing supervision, process troubleshooting, and equipment reliability.</p></article>
+          <article class="skill-card"><div class="skill-icon">◈</div><h3>FRP-GRP Composites</h3><p>Composite product manufacturing, resin systems, gelcoats, material selection, and product specifications.</p></article>
+          <article class="skill-card"><div class="skill-icon">▦</div><h3>GRC Works</h3><p>GRC product scopes, façade maintenance coordination, repair planning, and technical documentation.</p></article>
+          <article class="skill-card"><div class="skill-icon">⌁</div><h3>Materials Evaluation</h3><p>Polyester and vinyl ester systems, material properties, and chemical compatibility research.</p></article>
+          <article class="skill-card"><div class="skill-icon">▤</div><h3>Technical Documentation</h3><p>Technical datasheets, specifications, quotations, BOQs, and tender submissions.</p></article>
+          <article class="skill-card"><div class="skill-icon">↗</div><h3>Project Coordination</h3><p>Coordination between customers, suppliers, production teams, and project stakeholders.</p></article>
+          <article class="skill-card"><div class="skill-icon">⌖</div><h3>CNC Programming</h3><p>Turn CAD designs into CAM toolpaths and machine code to work on the CNC machine.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Manufactured & Engineered Solutions</div>
+          <h2 class="section-title">Products</h2>
+          <p>Click on any product below to view its technical scope and specifications.</p>
+        </div>
+
+        <div class="filters" id="productFilters">
+          <button class="filter-btn active" data-product-filter="all">All Products</button>
+          <button class="filter-btn" data-product-filter="grp">FRP / GRP</button>
+          <button class="filter-btn" data-product-filter="tanks">Industrial Tanks</button>
+          <button class="filter-btn" data-product-filter="grc">GRC Works</button>
+          <button class="filter-btn" data-product-filter="custom">Architectural & Enclosures</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- 1: GRP Security Cabin (GRP.jpg) -->
+          <article class="product-card" data-product-category="grp">
+            <div class="product-visual">
+              <img src="GRP.jpg" alt="GRP Security Cabin" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='GRP.jpeg';}" />
+              <span>Product Engineering · GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>GRP Security Cabin</h3>
+              <div class="product-footer">
+                <span class="spec">GRP Structural Cabin</span>
+                <button class="details-btn" data-open="cabin">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2: Large-Scale FRP Swimming Pool (SwimmingPool.jpeg) -->
+          <article class="product-card" data-product-category="grp">
+            <div class="product-visual">
+              <img src="SwimmingPool.jpeg" alt="Large-Scale FRP Swimming Pool" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='SwimmingPool.jpg';}" />
+              <span>Composite Pools · FRP</span>
+            </div>
+            <div class="product-content">
+              <h3>Large-Scale FRP Swimming Pool</h3>
+              <div class="product-footer">
+                <span class="spec">3×3 m – 12×5 m</span>
+                <button class="details-btn" data-open="pool">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3: GRP Waffle Slab Moulds (GRP Waffle Slab Moulds.jpg) -->
+          <article class="product-card" data-product-category="grp">
+            <div class="product-visual">
+              <img src="GRP Waffle Slab Moulds.jpg" alt="GRP Waffle Slab Moulds" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='GRP Waffle Slab Moulds.jpeg';}" />
+              <span>Mould Engineering · GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>GRP Waffle Slab Moulds</h3>
+              <div class="product-footer">
+                <span class="spec">Custom Fiberglass Moulds</span>
+                <button class="details-btn" data-open="moulds">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4: Industrial GRP Storage Tanks (Industrial GRP Storage Tanks.jpg) -->
+          <article class="product-card" data-product-category="tanks">
+            <div class="product-visual">
+              <img src="Industrial GRP Storage Tanks.jpg" alt="Industrial GRP Storage Tanks" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Industrial GRP Storage Tanks.jpeg';}" />
+              <span>Storage Systems · GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>Industrial GRP Storage Tanks</h3>
+              <div class="product-footer">
+                <span class="spec">Capacity: 10 – 100 m³</span>
+                <button class="details-btn" data-open="storageTanks">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5: Industrial Chemical and Waste Tanks (Industrial Chemical and Waste Tanks.jpg) -->
+          <article class="product-card" data-product-category="tanks">
+            <div class="product-visual">
+              <img src="Industrial Chemical and Waste Tanks.jpg" alt="Industrial Chemical and Waste Tanks" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Industrial Chemical and Waste Tanks.jpeg';}" />
+              <span>Chemical Resistance · FRP/GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>Industrial Chemical and Waste Tanks</h3>
+              <div class="product-footer">
+                <span class="spec">Vinyl Ester · Power Plant RFQ</span>
+                <button class="details-btn" data-open="chemicalTanks">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6: Architectural FRP Planters (Architectural FRP Planters.jpg) -->
+          <article class="product-card" data-product-category="custom">
+            <div class="product-visual">
+              <img src="Architectural FRP Planters.jpg" alt="Architectural FRP Planters" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Architectural FRP Planters.jpeg';}" />
+              <span>Architectural FRP</span>
+            </div>
+            <div class="product-content">
+              <h3>Architectural FRP Planters</h3>
+              <div class="product-footer">
+                <span class="spec">Laminate: 3 – 6 mm</span>
+                <button class="details-btn" data-open="planters">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7: Ayla Oasis – Aqaba GRC Architectural Works (AylaOasis.jpeg) -->
+          <article class="product-card" data-product-category="grc">
+            <div class="product-visual">
+              <img src="AylaOasis.jpeg" alt="Ayla Oasis Aqaba GRC Architectural Works" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='AylaOasis.jpg';}" />
+              <span>Architectural Works · GRC</span>
+            </div>
+            <div class="product-content">
+              <h3>Ayla Oasis – Aqaba GRC Architectural Works</h3>
+              <div class="product-footer">
+                <span class="spec">H-Beam Support: 17 × 17 cm</span>
+                <button class="details-btn" data-open="aylaGrc">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8: Four Seasons Hotel GRC Façade Columns (FourSeasons.jpeg) -->
+          <article class="product-card" data-product-category="grc">
+            <div class="product-visual">
+              <img src="FourSeasons.jpeg" alt="Four Seasons Hotel GRC Façade Columns Maintenance and Restoration" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='FourSeasons.jpg';}" />
+              <span>Restoration · GRC</span>
+            </div>
+            <div class="product-content">
+              <h3>Four Seasons Hotel GRC Façade Columns Maintenance & Restoration</h3>
+              <div class="product-footer">
+                <span class="spec">26 GRC Elements</span>
+                <button class="details-btn" data-open="fourSeasons">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9: GRP Electrical and Instrumentation Enclosures (GRP Electrical and Instrumentation Enclosures.jpg) -->
+          <article class="product-card" data-product-category="custom">
+            <div class="product-visual">
+              <img src="GRP Electrical and Instrumentation Enclosures.jpg" alt="GRP Electrical and Instrumentation Enclosures" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='GRP Electrical and Instrumentation Enclosures.jpeg';}" />
+              <span>Industrial Enclosures · GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>GRP Electrical and Instrumentation Enclosures</h3>
+              <div class="product-footer">
+                <span class="spec">IP66 · IEC 60529 / 62208</span>
+                <button class="details-btn" data-open="enclosures">View product details →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10: GRP Tank Internal Repair – UAE Embassy (GRP Tank Internal Repair – UAE Embassy.jpg) -->
+          <article class="product-card" data-product-category="tanks">
+            <div class="product-visual">
+              <img src="GRP Tank Internal Repair – UAE Embassy.jpg" alt="GRP Tank Internal Repair – UAE Embassy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='GRP Tank Internal Repair – UAE Embassy.jpeg';}" />
+              <span>Tank Restoration · GRP</span>
+            </div>
+            <div class="product-content">
+              <h3>GRP Tank Internal Repair – UAE Embassy</h3>
+              <div class="product-footer">
+                <span class="spec">100 – 600 m³ · 4 mm Laminate</span>
+                <button class="details-btn" data-open="uaeTank">View product details →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Career</div>
+          <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <div class="panel">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Production Engineering Manager · Hattab Fiberglass Manufacturing Company</h3>
+              <div class="date">January 2020 – August 2023 · July 2024 – Dec 2026</div>
+              <p>Manufacturing supervision, production coordination, composite material evaluation, technical documentation, cost estimation, and supplier/customer coordination.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Customer Service Agent · Amazon UK</h3>
+              <div class="date">September 2023 – July 2024</div>
+              <p>Customer support, service issue resolution, team collaboration, and communication in a fast-paced service environment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Software & Technical Skills</div>
+          <h2 class="section-title">Skills & Qualifications</h2>
+        </div>
+        <div class="tool-tags">
+          <span>AutoCAD</span><span>Microsoft Excel</span><span>Microsoft Office</span><span>Aspire CAM program</span><span>ARTCAM</span>
+          <span>Arabic · Native</span><span>English · Fluent</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Let's Connect</h2>
+          <p>Open to Industrial Engineer and Manufacturing Engineer opportunities in Jordan and the GCC.</p>
+        </div>
+        <div class="contact-box">
+          <div>
+            <strong>Ghaith Hattab</strong>
+            <p>Amman, Jordan · +962-779414084 · <span id="contactEmail">ghaith0812@gmail.com</span></p>
+          </div>
+          <div class="contact-links">
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy Email</button>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ghaith0812%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a>
+            <a href="mailto:ghaith0812@gmail.com">Default Mail App</a>
+            <a href="https://www.linkedin.com/in/ghaith-hattab-b8ba8a281/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Ghaith Hattab · Engineering Portfolio</footer>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    // Product filtering
+    const productFilterButtons = document.querySelectorAll('[data-product-filter]');
+    const productCards = document.querySelectorAll('[data-product-category]');
+    productFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        productFilterButtons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.productFilter;
+        productCards.forEach(card => {
+          card.hidden = !(filter === 'all' || card.dataset.productCategory === filter);
+        });
+      });
+    });
+
+    // Product detail popups (hidden until clicked)
+    const productDetails = {
+      cabin: {
+        title: 'GRP Security Cabin',
+        specs: 'Category: FRP / GRP Composite Structures',
+        tasks: [
+          'Cabin design and shop drawings.',
+          'Technical submittals and material specifications.',
+          'Manufacturing and installation planning.',
+          'Technical and commercial proposal preparation.'
+        ]
+      },
+      pool: {
+        title: 'Large-Scale FRP Swimming Pool',
+        specs: 'Dimensions: varies from 3×3 m to 12×5 m',
+        tasks: [
+          'Dimensions: varies from 3×3–12×5m.',
+          'Manufacturing and on-site assembly planning.'
+        ]
+      },
+      moulds: {
+        title: 'GRP Waffle Slab Moulds',
+        specs: 'Category: Custom Fiberglass Moulding Systems',
+        tasks: [
+          'Development of custom fiberglass mould designs.',
+          'Flange design and thickness specifications.',
+          'Technical datasheet and detailed drawing preparation.'
+        ]
+      },
+      storageTanks: {
+        title: 'Industrial GRP Storage Tanks',
+        specs: 'Capacities: 10 – 100 m³ · Vinyl Ester Resin',
+        tasks: [
+          'Large tanks, including 10-100m3 capacities.',
+          'Vinyl ester resin specifications.',
+          'Manholes, inlets, outlets, ladders and internal supports.',
+          'Technical and commercial quotations.'
+        ]
+      },
+      chemicalTanks: {
+        title: 'Industrial Chemical and Waste Tanks',
+        specs: 'Application: Al-Anbar Combined Cycle Power Plant, Iraq (RFQ)',
+        tasks: [
+          'FRP waste tank manufacturing proposals.',
+          'GRP grease interceptor tank RFQ for Al-Anbar Combined Cycle Power Plant, Iraq.',
+          'Chemical resistance and laminate thickness considerations.',
+          'Vinyl ester material selection.'
+        ]
+      },
+      planters: {
+        title: 'Architectural FRP Planters',
+        specs: 'Laminate Thickness: 3 – 6 mm',
+        tasks: [
+          'Custom open-planter designs.',
+          'Different laminate thicknesses (3–6 mm).',
+          'Material consumption and manufacturing cost calculations.',
+          'Weight optimization and finishing.'
+        ]
+      },
+      aylaGrc: {
+        title: 'Ayla Oasis – Aqaba GRC Architectural Works',
+        specs: 'Structural Support: H-beam support system (17 × 17 cm)',
+        tasks: [
+          'GRC architectural elements and façade components.',
+          'Shop drawings and structural detailing.',
+          'H-beam support system (17 × 17 cm).',
+          'Chemical anchors and embedded connections.',
+          'Manufacturing and installation scheduling.'
+        ]
+      },
+      fourSeasons: {
+        title: 'Four Seasons Hotel GRC Façade Columns Maintenance and Restoration',
+        specs: 'Scope: 26 GRC Façade Elements',
+        tasks: [
+          'Maintenance proposal for 26 GRC elements.',
+          'Repair from both sides of each element.',
+          'Surface preparation, reinstatement and painting.'
+        ]
+      },
+      enclosures: {
+        title: 'GRP Electrical and Instrumentation Enclosures',
+        specs: 'Dimensions: 600 × 800 × 300 mm to 800 × 1000 × 300 mm · IP66',
+        tasks: [
+          'Custom GRP electrical boxes.',
+          'Instrument panel enclosures.',
+          'Dimensions ranging from 600 × 800 × 300 mm to 800 × 1000 × 300 mm.',
+          'IP66 compliance requirements.',
+          'IEC 60529 and IEC 62208 specifications.'
+        ]
+      },
+      uaeTank: {
+        title: 'GRP Tank Internal Repair – UAE Embassy',
+        specs: 'Tank Sizes: 100 – 600 m³ · 4 mm Fiberglass Laminate',
+        tasks: [
+          'Tank sizes varies from 100-600m3.',
+          'Internal corner reinforcement.',
+          '4 mm fiberglass laminate.',
+          'Vinyl ester/polyester system considerations and gelcoat finishing.'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    function closeModal() { modal.classList.remove('open'); }
+    document.querySelectorAll('[data-open]').forEach(button => {
+      button.addEventListener('click', () => {
+        const data = productDetails[button.dataset.open];
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = `
+          <p><strong>${data.specs}</strong></p>
+          <h4>Scope & Technical Specifications</h4>
+          <ul>${data.tasks.map(task => `<li>${task}</li>`).join('')}</ul>`;
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    // Copy email with clipboard API and fallback
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const emailAddress = 'ghaith0812@gmail.com';
+
+    async function copyEmailToClipboard() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = emailAddress;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'fixed';
+          temporaryInput.style.opacity = '0';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Copy command was not successful');
+        }
+        copyFeedback.textContent = 'Copied!';
+        copyEmailBtn.textContent = 'Copied!';
+        copyEmailBtn.setAttribute('aria-label', 'Email address copied');
+      } catch (error) {
+        copyFeedback.textContent = 'Copy failed — select the email address above.';
+        copyEmailBtn.textContent = 'Try Again';
+      }
+    }
+
+    copyEmailBtn.addEventListener('click', copyEmailToClipboard);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html> 
